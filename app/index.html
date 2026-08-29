@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deploy Kubernetes DIO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <span class="tag">DIO • Docker • Kubernetes • GCP</span>
+
+      <h1>Deploy Kubernetes</h1>
+
+      <p class="subtitle">
+        Aplicação containerizada com pipeline preparado para publicação
+        no Google Kubernetes Engine.
+      </p>
+
+      <div class="flow">
+        <span>Git</span>
+        <b>→</b>
+        <span>Cloud Build</span>
+        <b>→</b>
+        <span>Docker</span>
+        <b>→</b>
+        <span>Artifact Registry</span>
+        <b>→</b>
+        <span>GKE</span>
+      </div>
+
+      <button id="checkButton">Verificar aplicação</button>
+      <p id="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
