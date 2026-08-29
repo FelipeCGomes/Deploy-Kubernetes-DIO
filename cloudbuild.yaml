@@ -1,0 +1,53 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/dio-web:$SHORT_SHA
+      - ./app
+
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/dio-web:$SHORT_SHA
+
+  - name: gcr.io/cloud-builders/kubectl
+    args:
+      - apply
+      - -f
+      - k8s/
+    env:
+      - CLOUDSDK_COMPUTE_ZONE=${_ZONE}
+      - CLOUDSDK_CONTAINER_CLUSTER=${_CLUSTER}
+
+  - name: gcr.io/cloud-builders/kubectl
+    args:
+      - set
+      - image
+      - deployment/dio-web
+      - dio-web=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/dio-web:$SHORT_SHA
+    env:
+      - CLOUDSDK_COMPUTE_ZONE=${_ZONE}
+      - CLOUDSDK_CONTAINER_CLUSTER=${_CLUSTER}
+
+  - name: gcr.io/cloud-builders/kubectl
+    args:
+      - rollout
+      - status
+      - deployment/dio-web
+      - --timeout=180s
+    env:
+      - CLOUDSDK_COMPUTE_ZONE=${_ZONE}
+      - CLOUDSDK_CONTAINER_CLUSTER=${_CLUSTER}
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/dio-web:$SHORT_SHA
+
+substitutions:
+  _REGION: us-central1
+  _REPOSITORY: dio-images
+  _CLUSTER: dio-cluster
+  _ZONE: us-central1-a
+
+options:
+  logging: CLOUD_LOGGING_ONLY
